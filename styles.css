@@ -1,4 +1,21 @@
 .brackets-working-files-path {
-    color: #888 !important;
     font-weight: normal !important;
+}
+
+/* Position Working Files close control on the right */
+.open-files-container li {
+    position: relative !important;
+}
+
+.open-files-container li .file-status-icon {
+    position: absolute !important;
+    left: auto !important;
+    right: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10 !important;
+}
+
+.open-files-container li a {
+    padding-right: 28px !important;
 }
