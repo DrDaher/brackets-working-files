@@ -13,5 +13,5 @@ jobs:
       - name: Publish extension
         run: |
           curl --fail-with-body --get \
-            --data-urlencode "releaseRef=${{ github.repository }}:refs/tags/v1.0.0" \
+            --data-urlencode "releaseRef=${{ github.repository }}:${{ github.ref }}" \
             "https://publish.phcode.dev/publishGithubRelease"
