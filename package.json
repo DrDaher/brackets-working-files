@@ -2,7 +2,7 @@
     "name": "brackets-working-files",
     "title": "Brackets Working Files",
     "description": "Restores Adobe Brackets-style filename and directory path display in the Phoenix Code Working Files panel.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Dr. Daher",
     "license": "MIT",
     "engines": {
