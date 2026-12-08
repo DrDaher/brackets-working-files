@@ -1,0 +1,12 @@
+{
+    "name": "brackets-working-files",
+    "title": "Brackets Working Files",
+    "description": "Restores Adobe Brackets-style filename and directory path display in the Phoenix Code Working Files panel.",
+    "version": "1.0.0",
+    "author": "Dr. Daher",
+    "license": "MIT",
+    "engines": {
+        "brackets": ">=2.0.0"
+    },
+    "homepage": "https://github.com/phcode-dev/extension-template"
+}
