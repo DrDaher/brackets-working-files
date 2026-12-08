@@ -66,12 +66,41 @@ define(function (require, exports, module) {
         return paths.map(parts => parts.join("/"));
     }
 
+    const DIRECTORY_COLORS = [
+        "#4A90E2",
+        "#E69F45",
+        "#A078D6",
+        "#4CAF70",
+        "#D87591",
+        "#35A8C4",
+        "#B69B38",
+        "#8896B3"
+    ];
+
+    function assignDirectoryColors(files) {
+        const directories = [...new Set(
+            files.map(file => file.folderPath)
+        )].sort();
+
+        const colors = new Map();
+
+        directories.forEach((directory, index) => {
+            colors.set(
+                directory,
+                DIRECTORY_COLORS[index % DIRECTORY_COLORS.length]
+            );
+        });
+
+        return colors;
+    }
+
     function updateWorkingFiles() {
         const files = getWorkingFiles()
             .map(getFileInfo)
             .filter(Boolean);
 
         const groups = new Map();
+        const directoryColors = assignDirectoryColors(files);
 
         files.forEach(file => {
             if (!groups.has(file.filename)) {
@@ -86,8 +115,13 @@ define(function (require, exports, module) {
                 const file = group[0];
 
                 if (file.directory) {
-                    file.directory.textContent = "";
-                    file.directory.style.display = "none";
+                    if (file.directory.textContent !== "") {
+                        file.directory.textContent = "";
+                    }
+
+                    if (file.directory.style.display !== "none") {
+                        file.directory.style.display = "none";
+                    }
                 }
 
                 return;
@@ -100,13 +134,36 @@ define(function (require, exports, module) {
                     return;
                 }
 
-                file.directory.textContent =
-                    " — " + paths[index];
+                const label = " — " + paths[index];
 
-                file.directory.style.display = "";
-                file.directory.classList.add(
+                if (file.directory.textContent !== label) {
+                    file.directory.textContent = label;
+                }
+
+                if (file.directory.style.display !== "") {
+                    file.directory.style.display = "";
+                }
+
+                if (!file.directory.classList.contains(
                     "brackets-working-files-path"
-                );
+                )) {
+                    file.directory.classList.add(
+                        "brackets-working-files-path"
+                    );
+                }
+
+                const color = directoryColors.get(file.folderPath);
+
+                if (
+                    file.directory.getAttribute("data-directory-color")
+                    !== color
+                ) {
+                    file.directory.style.color = color;
+                    file.directory.setAttribute(
+                        "data-directory-color",
+                        color
+                    );
+                }
             });
         });
     }
@@ -126,9 +183,8 @@ define(function (require, exports, module) {
 
     AppInit.appReady(function () {
         console.log(
-            "[Brackets Working Files] v0.2.0 initialized."
+            "[Brackets Working Files] v1.0.0 initialized."
         );
-
 
         observer = new MutationObserver(scheduleUpdate);
 
