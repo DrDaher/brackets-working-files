@@ -4,6 +4,9 @@ define(function (require, exports, module) {
     "use strict";
 
     const AppInit = brackets.getModule("utils/AppInit");
+    const ExtensionUtils = brackets.getModule("utils/ExtensionUtils");
+
+    ExtensionUtils.loadStyleSheet(module, "styles.css");
 
     let observer = null;
     let updateScheduled = false;
